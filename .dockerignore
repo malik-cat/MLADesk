@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.idea/
+Release_Portable/
+deploy/.env
+*.user
+*.suo

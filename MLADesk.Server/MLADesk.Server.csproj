@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MLADesk.Server</RootNamespace>
+    <AssemblyName>MLADesk.Server</AssemblyName>
+    <Version>1.0.0</Version>
+    <Product>MLADesk</Product>
+    <Description>MLADesk WebSocket signaling server.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\SignalingProtocol.cs" Link="Shared\SignalingProtocol.cs" />
+  </ItemGroup>
+
+</Project>

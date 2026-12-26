@@ -1,0 +1,66 @@
+services:
+  signaling:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_URLS: http://0.0.0.0:8080
+      Signaling__RequestTimeoutSeconds: "60"
+    expose:
+      - "8080"
+    networks:
+      - mladesk
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - signaling
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      MLADESK_DOMAIN: ${MLADESK_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - mladesk
+
+  coturn:
+    image: coturn/coturn:4.19.2-r0
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      TURN_REALM: ${MLADESK_DOMAIN}
+      TURN_USER: ${TURN_USER}
+      TURN_PASSWORD: ${TURN_PASSWORD}
+      TURN_EXTERNAL_IP: ${TURN_EXTERNAL_IP}
+      TURN_PRIVATE_IP: ${TURN_PRIVATE_IP}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat >/tmp/turnserver.conf <<EOF
+        listening-port=3478
+        min-port=49160
+        max-port=49200
+        fingerprint
+        lt-cred-mech
+        realm=$${TURN_REALM}
+        user=$${TURN_USER}:$${TURN_PASSWORD}
+        external-ip=$${TURN_EXTERNAL_IP}/$${TURN_PRIVATE_IP}
+        no-cli
+        no-tls
+        no-dtls
+        log-file=stdout
+        EOF
+        exec turnserver -c /tmp/turnserver.conf
+
+volumes:
+  caddy_data:
+  caddy_config:
+
+networks:
+  mladesk:

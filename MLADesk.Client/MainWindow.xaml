@@ -1,0 +1,206 @@
+<Window x:Class="MLADesk.Client.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="clr-namespace:MLADesk.Client.Models"
+        Title="MLADesk"
+        Width="920"
+        Height="570"
+        MinWidth="800"
+        MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}"
+        Icon="Assets/MLADesk.ico"
+        Closing="OnClosing"
+        Loaded="OnLoaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="28,18">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="Assets/MLADesk.png" Width="48" Height="48" VerticalAlignment="Center"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="MLADesk" FontSize="25" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="Secure remote desktop" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Border CornerRadius="18" BorderThickness="1" Padding="12,8" Margin="0,0,8,0">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Background" Value="#F1F5F9"/>
+                                <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsElevated}" Value="True">
+                                        <Setter Property="Background" Value="#ECFDF5"/>
+                                        <Setter Property="BorderBrush" Value="#A7F3D0"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock Text="{Binding ModeBadgeText}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="#475569"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsElevated}" Value="True">
+                                            <Setter Property="Foreground" Value="#065F46"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Border>
+
+                    <Button Content="Run as Administrator" Command="{Binding ElevateCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}" Padding="12,7" FontSize="12"
+                            Margin="0,0,8,0"
+                            Visibility="{Binding IsStandardMode, Converter={StaticResource BoolToVis}}"/>
+
+                    <Border Background="#F8FAFC" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                            CornerRadius="18" Padding="14,8">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="10" Height="10" Margin="0,0,8,0" VerticalAlignment="Center">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="{StaticResource DangerBrush}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Status}" Value="{x:Static models:SignalingStatus.Ready}">
+                                                <Setter Property="Fill" Value="{StaticResource SuccessBrush}"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Status}" Value="{x:Static models:SignalingStatus.Connecting}">
+                                                <Setter Property="Fill" Value="{StaticResource WarningBrush}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <TextBlock Text="{Binding StatusText}" FontSize="13" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="28,22,28,18">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="24"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- This Desk -->
+                    <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="This Desk" FontSize="21" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Text="Share this ID with the person helping you." FontSize="13"
+                                       Foreground="{StaticResource TextSecondaryBrush}" Margin="0,6,0,0"/>
+
+                            <Border Background="#F8FAFC" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                                    CornerRadius="14" Padding="16,22" Margin="0,22,0,0">
+                                <TextBlock Text="{Binding FormattedLocalId}" FontSize="36" FontWeight="Bold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                            </Border>
+
+                            <Button Content="Copy ID" Command="{Binding CopyIdCommand}" Style="{StaticResource SecondaryButtonStyle}"
+                                    Margin="0,16,0,0" Height="46"/>
+
+                            <TextBlock Text="{Binding NoticeMessage}" Visibility="{Binding HasNotice, Converter={StaticResource BoolToVis}}"
+                                       Foreground="{StaticResource SuccessBrush}" FontSize="12" Margin="0,10,0,0" TextAlignment="Center"/>
+
+                            <TextBlock Text="Your desk is ready. Incoming connections always require your explicit approval."
+                                       FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"
+                                       Margin="0,16,0,0" LineHeight="18"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Remote Desk -->
+                    <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Remote Desk" FontSize="21" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Text="Enter your partner's 9-digit ID to connect." FontSize="13"
+                                       Foreground="{StaticResource TextSecondaryBrush}" Margin="0,6,0,0"/>
+
+                            <Grid Margin="0,22,0,0">
+                                <TextBox x:Name="RemoteIdTextBox"
+                                         Text="{Binding RemoteIdInput, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource IdTextBoxStyle}"
+                                         MaxLength="11"
+                                         Height="68"
+                                         HorizontalContentAlignment="Center"
+                                         VerticalContentAlignment="Center"/>
+                                <TextBlock Text="123 456 789" FontSize="28" FontWeight="SemiBold"
+                                           Foreground="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           IsHitTestVisible="False">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding RemoteIdInput}" Value="">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+
+                            <Button Content="Connect" Command="{Binding ConnectCommand}" Style="{StaticResource PrimaryButtonStyle}"
+                                    Margin="0,16,0,0" Height="48"
+                                    Visibility="{Binding ShowConnectButton, Converter={StaticResource BoolToVis}}"/>
+                            <Button Content="Cancel Request" Command="{Binding CancelCommand}" Style="{StaticResource SecondaryButtonStyle}"
+                                    Margin="0,16,0,0" Height="48"
+                                    Visibility="{Binding ShowCancelButton, Converter={StaticResource BoolToVis}}"/>
+
+                            <TextBlock Text="{Binding ErrorMessage}" Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}"
+                                       Foreground="{StaticResource DangerBrush}" FontSize="12" TextWrapping="Wrap"
+                                       Margin="0,12,0,0"/>
+
+                            <TextBlock Text="End-to-end encrypted WebRTC (DTLS-SRTP) with royalty-free VP8 video."
+                                       FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"
+                                       Margin="0,16,0,0" LineHeight="18"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Active session banner -->
+                <Border Visibility="{Binding IsInSession, Converter={StaticResource BoolToVis}}"
+                        Background="#ECFDF5" BorderBrush="#A7F3D0" BorderThickness="1" CornerRadius="14"
+                        Padding="18,14" Margin="0,22,0,0">
+                    <Grid>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Ellipse Width="10" Height="10" Fill="{StaticResource SuccessBrush}" Margin="0,0,10,0"/>
+                            <StackPanel>
+                                <TextBlock Text="{Binding SessionBannerText}" FontSize="15" FontWeight="SemiBold" Foreground="#065F46"/>
+                                <TextBlock Text="{Binding SessionStatusText}" FontSize="12" Foreground="#047857"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Button Content="Disconnect" Command="{Binding DisconnectCommand}" Style="{StaticResource DangerButtonStyle}"
+                                HorizontalAlignment="Right" VerticalAlignment="Center" Padding="18,9"/>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="28,12">
+            <Grid>
+                <TextBlock Text="{Binding UacHelperText}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                <TextBlock HorizontalAlignment="Right" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center">
+                    <Run Text="MLADesk "/><Run Text="{Binding AppVersion, Mode=OneWay}"/><Run Text="  •  Free &amp; open source  •  WebRTC + VP8"/>
+                </TextBlock>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

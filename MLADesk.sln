@@ -1,0 +1,29 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MLADesk.Server", "MLADesk.Server\MLADesk.Server.csproj", "{484F9C17-1DC4-4D60-9947-46031F06580B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MLADesk.Client", "MLADesk.Client\MLADesk.csproj", "{08DBE082-8667-482C-829F-B04D8E07F200}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{484F9C17-1DC4-4D60-9947-46031F06580B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{484F9C17-1DC4-4D60-9947-46031F06580B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{484F9C17-1DC4-4D60-9947-46031F06580B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{484F9C17-1DC4-4D60-9947-46031F06580B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{08DBE082-8667-482C-829F-B04D8E07F200}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{08DBE082-8667-482C-829F-B04D8E07F200}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{08DBE082-8667-482C-829F-B04D8E07F200}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{08DBE082-8667-482C-829F-B04D8E07F200}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
+

@@ -1,0 +1,72 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <AssemblyName>MLADesk</AssemblyName>
+    <RootNamespace>MLADesk.Client</RootNamespace>
+    <StartupObject>MLADesk.Client.Program</StartupObject>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\MLADesk.ico</ApplicationIcon>
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+
+    <Version>1.0.0</Version>
+    <Company>MLADesk</Company>
+    <Product>MLADesk</Product>
+    <AssemblyTitle>MLADesk</AssemblyTitle>
+    <Description>MLADesk - portable, free and open-source remote desktop for Windows.</Description>
+    <Copyright>Copyright (c) MLADesk contributors. Open source under the MIT License.</Copyright>
+
+    <!-- Single-file, self-contained portable publish settings. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <PublishTrimmed>false</PublishTrimmed>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SIPSorcery" Version="10.0.23" />
+    <PackageReference Include="SIPSorceryMedia.Encoders" Version="10.0.4" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.0" />
+    <PackageReference Include="Vortice.Direct3D11" Version="3.9.0" />
+    <PackageReference Include="Vortice.DXGI" Version="3.9.0" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\SignalingProtocol.cs" Link="Shared\SignalingProtocol.cs" />
+    <Compile Include="..\Shared\InputProtocol.cs" Link="Shared\InputProtocol.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\MLADesk.ico" />
+    <Resource Include="Assets\MLADesk.png" />
+  </ItemGroup>
+
+  <!-- Optional build-time signaling URL baked into the assembly as metadata.
+       Useful for LAN or custom-server builds without editing source. -->
+  <ItemGroup Condition="'$(MlADeskSignalingUrl)' != ''">
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>MlADeskSignalingUrl</_Parameter1>
+      <_Parameter2>$(MlADeskSignalingUrl)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>
